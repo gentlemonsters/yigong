@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#2B0626">
-<title>南开义工之家 · 天津市南开中学义工服务队</title>
-<meta name="description" content="天津市南开中学义工服务队：工作通知、成员档案、活动记录与实名讨论。">
+<meta name="color-scheme" content="dark">
+<title>南开义工之家 · 天津市南开中学滨海生态城学校义工部</title>
+<meta name="description" content="天津市南开中学滨海生态城学校义工部：工作通知、成员档案、活动记录与实名讨论。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="南开义工之家">
-<meta property="og:title" content="南开义工之家 · 天津市南开中学义工服务队">
-<meta property="og:description" content="通知、成员、活动记录与讨论，南开义工队自己的地方。">
+<meta property="og:title" content="南开义工之家 · 天津市南开中学滨海生态城学校义工部">
+<meta property="og:description" content="通知、成员、活动记录与讨论，南开义工部自己的地方。">
 <meta property="og:image" content="./og-cover.png">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
@@ -33,7 +34,7 @@
   --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;color-scheme:dark}
 html,body{margin:0;padding:0}
 body{
   min-height:100vh;
@@ -51,7 +52,7 @@ body{
 body.lock{overflow:hidden}
 ::selection{background:rgba(227,192,141,.32);color:#fff}
 h1,h2,h3,h4{font-weight:600}
-button{font-family:inherit}
+button{font-family:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 input,textarea,select{font-family:inherit}
 
 /* SECTION: splash */
@@ -211,7 +212,7 @@ input,textarea,select{font-family:inherit}
 .chip:hover{color:var(--cream);border-color:rgba(247,239,246,.3)}
 .chip.is-on{background:rgba(227,192,141,.16);border-color:rgba(227,192,141,.55);color:#F3DFC0}
 #memberTools{flex-wrap:wrap;overflow:visible}
-.list{display:grid;gap:12px}
+.list{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 
 /* SECTION: cards */
@@ -503,7 +504,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
 .home-motto{margin:8px 0 0;font-family:var(--serif);font-size:13.5px;letter-spacing:.24em;color:rgba(247,239,246,.72)}
 .home-desc{margin:12px 0 0;font-size:13.5px;line-height:1.95;color:var(--muted)}
 .home-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:24px}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px;margin-bottom:24px}
 .home-card{
   position:relative;text-align:left;display:flex;flex-direction:column;gap:5px;min-height:118px;
   padding:18px;border-radius:16px;cursor:pointer;color:var(--cream);
@@ -518,21 +519,25 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
   position:absolute;right:14px;top:14px;font-size:11.5px;color:var(--gold-l);
   background:rgba(227,192,141,.12);border:1px solid rgba(227,192,141,.3);border-radius:999px;padding:2px 9px;
 }
-.home-section-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.home-section-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.home-section-head .link-btn{margin-left:auto}
 .home-section-head h3{margin:0;font-family:var(--serif);font-size:19px;letter-spacing:.06em;font-weight:600}
 .home-section-head span{font-size:12px;color:var(--faint)}
 .feed-item{
   display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;cursor:pointer;
+  min-width:0;max-width:100%;overflow:hidden;
   background:rgba(255,255,255,.04);border:1px solid var(--line);transition:.2s;
 }
+.feed-item:active{background:rgba(255,255,255,.09);border-color:rgba(227,192,141,.34)}
 .feed-item:hover{background:rgba(255,255,255,.075);border-color:rgba(227,192,141,.3)}
 .feed-tag{flex:0 0 auto;font-size:11px;padding:2px 8px;border-radius:5px;background:rgba(227,192,141,.14);border:1px solid rgba(227,192,141,.3);color:var(--gold-l)}
-.feed-main{min-width:0;flex:1}
+.feed-main{min-width:0;flex:1 1 0;overflow:hidden}
 .feed-main strong{display:block;font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .feed-main small{display:block;font-size:11.5px;color:var(--faint);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.feed-time{flex:0 0 auto;font-size:11.5px;color:var(--faint)}
+.feed-time{flex:0 0 auto;font-size:11.5px;color:var(--faint);white-space:nowrap}
 @media (max-width:640px){
-  .home-hero{grid-template-columns:1fr;justify-items:center;text-align:center;padding:22px 18px;gap:18px}
+  .home-hero{grid-template-columns:1fr;justify-items:center;text-align:center;padding:20px 16px;gap:16px}
+  .home-emblem{width:92px;height:92px}
   .home-desc br{display:none}
   .home-actions{justify-content:center;width:100%}
   .home-actions .btn{flex:1 1 0}
@@ -570,6 +575,30 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
   background:rgba(0,0,0,.22);border:1px solid var(--line);
 }
 .dev-log div{word-break:break-all}
+
+/* SECTION: signup */
+.signup-box{
+  margin-top:12px;padding:12px 14px;border-radius:12px;
+  background:rgba(227,192,141,.07);border:1px solid rgba(227,192,141,.22);
+}
+.signup-box > .signup-line:first-child{font-family:var(--serif);letter-spacing:.06em;color:var(--gold-l);margin-bottom:6px}
+.signup-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:rgba(247,239,246,.82)}
+.signup-line b{font-family:var(--serif);font-size:16px;color:var(--gold-l)}
+.signup-names{margin-top:8px;font-size:12px;line-height:1.9;color:var(--muted);word-break:break-word}
+.signup-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.signup-hint{font-size:11.5px;color:var(--faint);line-height:1.6}
+.perm-note{margin:6px 0 0;font-size:11.5px;line-height:1.7;color:rgba(227,192,141,.72)}
+.search-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.search-row .input{flex:1 1 220px;height:42px;min-height:42px;font-size:15px;padding:8px 14px}
+.material-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.material-btn{
+  display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;
+  min-height:66px;padding:14px;border-radius:12px;cursor:pointer;color:var(--cream);
+  background:rgba(255,255,255,.05);border:1px solid var(--line);transition:.2s;
+}
+.material-btn:hover{border-color:rgba(227,192,141,.45);background:rgba(255,255,255,.09)}
+.material-btn strong{font-family:var(--serif);font-size:14.5px;letter-spacing:.04em;font-weight:600}
+.material-btn span{font-size:11.5px;line-height:1.6;color:var(--muted)}
 
 /* SECTION: responsive */
 @media (max-width:860px){
@@ -615,7 +644,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
   <div class="splash-inner">
     <div class="emblem">
       <div class="emblem-ring" id="emblemRing">
-        <img id="emblemImg" data-image="https://agent.qianwen.com/service/b90fdd5e-636f-40/545b745eeb40d5d5928fad2b4c50487c" alt="天津市南开中学校徽">
+        <img id="emblemImg" data-image="https://agent.qianwen.com/service/b90fdd5e-636f-40/545b745eeb40d5d5928fad2b4c50487c" alt="天津市南开中学滨海生态城学校校徽">
         <span class="emblem-fallback">南开</span>
       </div>
     </div>
@@ -666,14 +695,14 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
       <section class="view is-active" id="view-home">
         <div class="home-hero">
           <div class="home-emblem" id="homeEmblemWrap">
-            <img id="homeEmblem" data-image="https://agent.qianwen.com/service/b90fdd5e-636f-40/545b745eeb40d5d5928fad2b4c50487c" alt="天津市南开中学校徽" loading="lazy">
+            <img id="homeEmblem" data-image="https://agent.qianwen.com/service/b90fdd5e-636f-40/545b745eeb40d5d5928fad2b4c50487c" alt="天津市南开中学滨海生态城学校校徽" loading="lazy">
             <span>南开</span>
           </div>
           <div class="home-hero-text">
             <p class="home-eyebrow">天津市南开中学滨海生态城学校 · 义工部</p>
             <h2 class="home-title">义工之家</h2>
             <p class="home-motto">允公允能　日新月异</p>
-            <p class="home-desc">把通知发下去，把名字记下来，把每一次到岗留下来。<br>这里是南开义工队自己的地方。</p>
+            <p class="home-desc">把通知发下去，把名字记下来，把每一次到岗留下来。<br>这里是南开义工部自己的地方。</p>
             <div class="home-actions">
               <button class="btn btn-primary" type="button" data-go="notice">看工作通知</button>
               <button class="btn btn-ghost" type="button" data-go="talk">去讨论区</button>
@@ -708,11 +737,18 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
             <em>实名发言，报名与换班都在这里</em>
             <span class="home-card-count" id="homeTalkCount">0 条</span>
           </button>
+          <button class="home-card" type="button" id="materialsBtn">
+            <span class="home-card-no">05</span>
+            <strong>常用材料</strong>
+            <em>成员名册、时长汇总、报名名单导出</em>
+            <span class="home-card-count" id="homeSignupCount">0 人报名</span>
+          </button>
         </div>
 
         <div class="home-section-head">
           <h3>最近动态</h3>
           <span>通知、活动与讨论的最新几条</span>
+          <button class="link-btn" type="button" id="homeRefresh">刷新</button>
         </div>
         <div class="list" id="homeFeed"></div>
       </section>
@@ -723,14 +759,18 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
           <div>
             <h2>工作通知</h2>
             <p>排班、招募、登记，都在这里统一发放。先存草稿，点「立即发放」才算是正式通知。</p>
+            <p class="perm-note">写通知、编辑和发放需要部长权限；报名、点「收到」和查看通知所有人都可以。</p>
           </div>
-          <button class="btn btn-primary" type="button" id="newNoticeBtn">写通知</button>
+          <button class="btn btn-primary" type="button" id="newNoticeBtn" data-guard="1">写通知</button>
         </div>
         <div class="stat-row" id="noticeStats"></div>
         <div class="chips" id="noticeFilter">
           <button class="chip is-on" type="button" data-filter="all">全部</button>
           <button class="chip" type="button" data-filter="published">已发放</button>
           <button class="chip" type="button" data-filter="draft">草稿箱</button>
+        </div>
+        <div class="search-row">
+          <input class="input" id="noticeSearch" type="search" placeholder="搜标题、正文或署名">
         </div>
         <div class="list" id="noticeList"></div>
       </section>
@@ -758,10 +798,14 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
           <div>
             <h2>活动记录</h2>
             <p>每一次到岗都值得留下：照片、时间、地点、同行的人。翻回去看，就是一整个学期。</p>
+            <p class="perm-note">记活动和编辑活动记录需要部长权限；成员档案所有人都能添加和修改。</p>
           </div>
-          <button class="btn btn-primary" type="button" id="newRecordBtn">记一次活动</button>
+          <button class="btn btn-primary" type="button" id="newRecordBtn" data-guard="1">记一次活动</button>
         </div>
         <div class="stat-row" id="recordStats"></div>
+        <div class="search-row">
+          <input class="input" id="recordSearch" type="search" placeholder="搜活动名称、地点或参与同学">
+        </div>
         <div class="list" id="recordList"></div>
       </section>
 
@@ -776,7 +820,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
 
         <div class="notice-board">
           <b>讨论须知</b><br>
-          这个讨论区只对南开义工队内部开放。昵称必须是你本人的真实姓名；发言内容由发言人本人负责，请遵守校纪校规，尊重师长同学，不发布他人隐私与未经证实的消息。
+          这个讨论区只对南开义工部内部开放。昵称必须是你本人的真实姓名；发言内容由发言人本人负责，请遵守校纪校规，尊重师长同学，不发布他人隐私与未经证实的消息。
         </div>
 
         <div class="card composer" id="composer">
@@ -803,7 +847,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
 
   <footer class="foot">
     <span>允公允能　日新月异</span>
-    天津市南开中学 · 义工服务队　1904
+    天津市南开中学滨海生态城学校 · 义工部　1904
   </footer>
 </div>
 
@@ -836,7 +880,7 @@ function toast(msg){
 }
 
 /* SECTION: cloud */
-var CONFIG = { url: '', key: '', adminCode: 'yigong' };
+var CONFIG = { url: '', key: '', adminCode: 'gentlemonsters' };
 (function(){
   var ext = window.YIGONG_CONFIG || {};
   if(ext.SUPABASE_URL){ CONFIG.url = String(ext.SUPABASE_URL).trim(); }
@@ -882,7 +926,11 @@ function apiDelete(table, ids){
 
 var TABLES = { notices: 'yigong_notices', members: 'yigong_members', records: 'yigong_records', posts: 'yigong_posts' };
 
-function iso(v){ return v ? new Date(v).toISOString() : ''; }
+function iso(v){
+  if(!v){ return ''; }
+  var d = new Date(v);
+  return isNaN(d.getTime()) ? '' : d.toISOString();
+}
 function noticeFrom(r){ return { id:r.id, title:r.title || '', body:r.body || '', author:r.author || '', status:r.status || 'draft', pinned:!!r.pinned, updatedAt:iso(r.updated_at), publishedAt:iso(r.published_at) }; }
 function noticeTo(n){ return { id:n.id, title:n.title || '', body:n.body || '', author:n.author || '', status:n.status || 'draft', pinned:!!n.pinned, updated_at:n.updatedAt || new Date().toISOString(), published_at:n.publishedAt || null }; }
 function memberFrom(r){ return { id:r.id, name:r.name || '', klass:r.klass || '', role:r.role || '志愿者', joined:r.joined || '', count:r.count || 0, hours:r.hours || 0, note:r.note || '' }; }
@@ -991,6 +1039,7 @@ function uploadPhoto(dataUrl){
       body: blob
     }).then(function(r){
       if(!r.ok){ throw new Error('照片上传失败：' + r.status); }
+
       return baseUrl() + '/storage/v1/object/public/yigong/' + name;
     });
   }).catch(function(e){ console.warn(e); return null; });
@@ -1006,7 +1055,7 @@ function openAdmin(onOk){
   inp.placeholder = '管理口令';
   openModal({
     title: '需要管理口令',
-    sub: '撤回通知、发放他人的草稿时需要口令。默认口令是 yigong，可在站点的 config.js 里改成自己的。',
+    sub: '撤回通知、发放他人的草稿时需要口令，可在站点的 config.js 里设置。',
     build: function(b){ b.appendChild(field('口令', inp)); },
     actions: [
       { label: '取消', kind: 'btn-ghost', onClick: function(c){ c(); } },
@@ -1023,6 +1072,223 @@ function openAdmin(onOk){
       } }
     ]
   });
+}
+
+/* SECTION: permission */
+var LEADER_ROLES = ['部长','副部长'];
+
+function findMemberByName(name){
+  if(!name){ return null; }
+  for(var i = 0; i < S.members.length; i++){
+    if(S.members[i].name === name){ return S.members[i]; }
+  }
+  return null;
+}
+function isLeader(){
+  var m = findMemberByName(S.profile.nickname);
+  return !!(m && LEADER_ROLES.indexOf(m.role) >= 0);
+}
+function leaderAllowed(){
+  if(!S.members.length){ return true; }
+  return isLeader() || adminOk();
+}
+function requireLeader(cb){
+  if(leaderAllowed()){ cb(); return; }
+  openLeaderGate(cb);
+}
+function requireNick(cb){
+  if(S.profile.nickname){ cb(); return; }
+  openNickname(cb);
+}
+function openLeaderGate(onOk){
+  var inp = el('input','input');
+  inp.type = 'password';
+  inp.placeholder = '管理口令';
+  inp.setAttribute('autocomplete','off');
+  openModal({
+    title: '需要部长权限',
+    sub: '只有成员档案里登记为部长或副部长的同学可以这样做。管理员可以输入管理口令继续。',
+    build: function(b){
+      b.appendChild(field('管理口令', inp));
+      b.appendChild(el('p','field-hint','如果还没进成员档案，先去成员档案把自己加进去，并填上职务。'));
+    },
+    actions: [
+      { label: '取消', kind: 'btn-ghost', onClick: function(c){ c(); } },
+      { label: '确认', kind: 'btn-primary', onClick: function(c){
+        if(CONFIG.adminCode && inp.value === CONFIG.adminCode){
+          try{ sessionStorage.setItem('nk_admin','1'); }catch(e){}
+          devLogPush('管理口令放行：' + (S.profile.nickname || '未设置昵称'));
+          c();
+          onOk();
+        }else{
+          devLogPush('管理口令错误');
+          toast('口令不正确');
+          inp.value = '';
+          try{ inp.focus(); }catch(e){}
+        }
+      } }
+    ]
+  });
+}
+
+/* SECTION: signup */
+function hash32(s){
+  var h = 0;
+  s = String(s || '');
+  for(var i = 0; i < s.length; i++){ h = (h * 31 + s.charCodeAt(i)) | 0; }
+  return Math.abs(h).toString(36);
+}
+function metaId(prefix, noticeId, who){
+  return prefix + '-' + noticeId + (who ? '-' + hash32(who) : '');
+}
+function isMetaPost(p){
+  if(!p || !p.id){ return false; }
+  return p.id.indexOf('cfg-') === 0 || p.id.indexOf('sign-') === 0 || p.id.indexOf('read-') === 0;
+}
+function realPosts(){
+  return S.posts.filter(function(p){ return !isMetaPost(p); });
+}
+function findPostById(id){
+  for(var i = 0; i < S.posts.length; i++){
+    if(S.posts[i].id === id){ return S.posts[i]; }
+  }
+  return null;
+}
+function signupCfg(nid){
+  var p = findPostById(metaId('cfg', nid));
+  if(!p){ return null; }
+  try{
+    var o = JSON.parse(p.text);
+    return { open: !!o.open, cap: Number(o.cap) || 0, deadline: o.deadline || '', needRead: !!o.needRead };
+  }catch(e){ return null; }
+}
+function signupsOf(nid){
+  return S.posts.filter(function(p){ return p.id.indexOf('sign-' + nid + '-') === 0; })
+    .sort(function(a, b){ return a.at < b.at ? -1 : 1; });
+}
+function readsOf(nid){
+  return S.posts.filter(function(p){ return p.id.indexOf('read-' + nid + '-') === 0; })
+    .sort(function(a, b){ return a.at < b.at ? -1 : 1; });
+}
+function deadlinePassed(cfg){
+  if(!cfg || !cfg.deadline){ return false; }
+  return new Date() > new Date(cfg.deadline + 'T23:59:59');
+}
+function signupFull(cfg, nid){
+  return !!(cfg && cfg.cap > 0 && signupsOf(nid).length >= cfg.cap);
+}
+function applySignupCfg(nid, signBox){
+  if(!signBox){ return; }
+  var open = signBox.open.checked;
+  var cap = Math.max(0, parseInt(signBox.cap.value, 10) || 0);
+  var deadline = signBox.deadline.value || '';
+  var needRead = signBox.read.checked;
+  var id = metaId('cfg', nid);
+  var row = findPostById(id);
+
+  if(!open && !needRead){
+    if(row){ S.posts = S.posts.filter(function(x){ return x.id !== id; }); }
+    return;
+  }
+  if(!row){
+    row = { id: id, nick: '', klass: '', text: '', at: new Date().toISOString(), likes: 0, liked: false, replies: [] };
+    S.posts.push(row);
+  }
+  row.text = JSON.stringify({ noticeId: nid, open: open, cap: cap, deadline: deadline, needRead: needRead });
+  row.at = new Date().toISOString();
+}
+function addMetaRow(prefix, nid, action, extra){
+  var id = metaId(prefix, nid, S.profile.nickname);
+  if(findPostById(id)){ return false; }
+  var now = new Date().toISOString();
+  var payload = { noticeId: nid, nick: S.profile.nickname, at: now, action: action };
+  if(extra){ for(var k in extra){ payload[k] = extra[k]; } }
+  S.posts.push({
+    id: id,
+    nick: S.profile.nickname,
+    klass: S.profile.klass || '',
+    text: JSON.stringify(payload),
+    at: now,
+    likes: 0,
+    liked: false,
+    replies: []
+  });
+  return true;
+}
+function removeMetaRow(prefix, nid){
+  var id = metaId(prefix, nid, S.profile.nickname);
+  if(!findPostById(id)){ return false; }
+  S.posts = S.posts.filter(function(x){ return x.id !== id; });
+  return true;
+}
+function toggleSignup(n){
+  requireNick(function(){
+    var cfg = signupCfg(n.id) || { open: true, cap: 0, deadline: '', needRead: false };
+    if(removeMetaRow('sign', n.id)){
+      save();
+      renderNotices();
+      toast('已取消报名');
+      return;
+    }
+    if(deadlinePassed(cfg)){ toast('这个活动的报名已经截止了'); return; }
+    if(signupFull(cfg, n.id)){ toast('人数已经报满了，联系部长加人吧'); return; }
+    addMetaRow('sign', n.id, 'signup');
+    save();
+    renderNotices();
+    toast('报名成功，' + S.profile.nickname);
+  });
+}
+function toggleRead(n){
+  requireNick(function(){
+    if(removeMetaRow('read', n.id)){
+      save();
+      renderNotices();
+      toast('已撤销确认');
+      return;
+    }
+    addMetaRow('read', n.id, 'read');
+    save();
+    renderNotices();
+    toast('已确认收到');
+  });
+}
+function signupBlock(n, cfg){
+  var box = el('div','signup-box');
+  var list = signupsOf(n.id);
+  var line = el('div','signup-line');
+  line.appendChild(el('span', null, '报名'));
+  line.appendChild(el('b', null, String(list.length) + (cfg.cap > 0 ? ' / ' + cfg.cap : '')));
+  line.appendChild(document.createTextNode(' 人'));
+  if(cfg.deadline){ line.appendChild(el('span','signup-hint','截止 ' + fmtShort(cfg.deadline))); }
+  if(deadlinePassed(cfg)){ line.appendChild(el('span','signup-hint','已截止')); }
+  else if(signupFull(cfg, n.id)){ line.appendChild(el('span','signup-hint','已满员')); }
+  box.appendChild(line);
+
+  box.appendChild(el('div','signup-names', list.length ? list.map(function(p){ return p.nick; }).join('、') : '还没有人报名，来当第一个'));
+
+  var acts = el('div','signup-actions');
+  var mine = !!findPostById(metaId('sign', n.id, S.profile.nickname));
+  if(cfg.open){
+    var btn = el('button','btn btn-sm ' + (mine ? 'btn-ghost' : 'btn-primary'), mine ? '取消报名' : '我要参加');
+    btn.type = 'button';
+    if(!mine && (deadlinePassed(cfg) || signupFull(cfg, n.id))){ btn.disabled = true; }
+    btn.addEventListener('click', function(){ toggleSignup(n); });
+    acts.appendChild(btn);
+  }
+  if(cfg.needRead){
+    var reads = readsOf(n.id);
+    var readMine = !!findPostById(metaId('read', n.id, S.profile.nickname));
+    var rbtn = el('button','btn btn-sm btn-ghost', readMine ? '已确认收到' : '收到');
+    rbtn.type = 'button';
+    rbtn.addEventListener('click', function(){ toggleRead(n); });
+    acts.appendChild(rbtn);
+    acts.appendChild(el('span','signup-hint','已确认 ' + reads.length + ' 人'));
+    if(reads.length){
+      box.appendChild(el('div','signup-names','已读：' + reads.map(function(p){ return p.nick; }).join('、')));
+    }
+  }
+  if(acts.childNodes.length){ box.appendChild(acts); }
+  return box;
 }
 
 function setSync(state){
@@ -1195,6 +1461,7 @@ function closeModal(){
 }
 
 function openModal(cfg){
+  if(escHandler){ document.removeEventListener('keydown', escHandler); escHandler = null; }
   sheetEl.textContent = '';
   var head = el('div','sheet-head');
   var headText = el('div','sheet-head-text');
@@ -1352,7 +1619,7 @@ function enterApp(){
 var currentView = 'home';
 var ROUTES = ['home','notice','member','record','talk'];
 var ROUTE_TITLES = {
-  home: '南开义工之家 · 天津市南开中学义工服务队',
+  home: '南开义工之家 · 天津市南开中学滨海生态城学校义工部',
   notice: '工作通知 · 南开义工之家',
   member: '成员档案 · 南开义工之家',
   record: '活动记录 · 南开义工之家',
@@ -1430,8 +1697,7 @@ function openNickname(after){
 
   function refresh(){
     var v = input.value.trim();
-    var m = null;
-    for(var i = 0; i < S.members.length; i++){ if(S.members[i].name === v){ m = S.members[i]; break; } }
+    var m = findMemberByName(v);
     tip.textContent = m ? ('已匹配成员：' + m.klass + ' · ' + m.role) : '实名发言：这个名字会显示在每条发言旁边，也会对上成员档案里的班级。';
     tip.className = m ? 'field-hint is-ok' : 'field-hint';
   }
@@ -1458,12 +1724,11 @@ function openNickname(after){
             return;
           }
           S.profile.nickname = v;
-          var m = null;
-          for(var i = 0; i < S.members.length; i++){ if(S.members[i].name === v){ m = S.members[i]; break; } }
+          var m = findMemberByName(v);
           S.profile.klass = m ? m.klass : '';
           save();
           syncMe();
-          renderTalk();
+          renderAll();
           c();
           toast('昵称已保存：' + v);
           if(after){ setTimeout(after, 240); }
@@ -1486,7 +1751,7 @@ function setAgreed(){
 
 function openDisclaimer(after){
   var box = el('div','terms');
-  box.appendChild(el('p', null, '本讨论区仅用于南开义工队内部交流。在按下「发布」之前，请你确认以下几点：'));
+  box.appendChild(el('p', null, '本讨论区仅用于南开义工部内部交流。在按下「发布」之前，请你确认以下几点：'));
   var items = [
     '昵称必须为你本人的真实姓名，不得冒用他人身份，也不得代他人发言。',
     '发言内容由发言人本人负责，请遵守法律法规与校纪校规，尊重师长与同学。',
@@ -1546,6 +1811,7 @@ function gateSpeak(fn){
 
 /* SECTION: notices */
 var noticeFilter = 'all';
+var noticeQuery = '';
 
 function renderNotices(){
   var stats = $('#noticeStats');
@@ -1573,10 +1839,14 @@ function renderNotices(){
 
   var list = $('#noticeList');
   list.textContent = '';
+  var q = noticeQuery.trim().toLowerCase();
   var items = S.notices.filter(function(n){
     if(noticeFilter === 'published'){ return n.status === 'published'; }
     if(noticeFilter === 'draft'){ return n.status !== 'published'; }
     return true;
+  }).filter(function(n){
+    if(!q){ return true; }
+    return ((n.title || '') + ' ' + (n.body || '') + ' ' + (n.author || '')).toLowerCase().indexOf(q) >= 0;
   }).sort(function(a, b){
     if(!!b.pinned !== !!a.pinned){ return b.pinned ? 1 : -1; }
     return a.updatedAt < b.updatedAt ? 1 : -1;
@@ -1584,8 +1854,8 @@ function renderNotices(){
 
   if(!items.length){
     list.appendChild(emptyState(
-      noticeFilter === 'draft' ? '草稿箱是空的' : '还没有通知',
-      noticeFilter === 'draft' ? '写到一半的内容可以先存草稿，想好了再发放。' : '点右上角「写通知」，把第一件事交代下去。'
+      q ? '没搜到相关通知' : (noticeFilter === 'draft' ? '草稿箱是空的' : '还没有通知'),
+      q ? '换个关键词试试，比如活动名称或署名。' : (noticeFilter === 'draft' ? '写到一半的内容可以先存草稿，想好了再发放。' : '点右上角「写通知」，把第一件事交代下去。')
     ));
     return;
   }
@@ -1606,9 +1876,14 @@ function noticeCard(n){
   var body = el('p','notice-body', n.body);
   card.appendChild(body);
 
+  if(n.status === 'published'){
+    var cfg = signupCfg(n.id);
+    if(cfg && (cfg.open || cfg.needRead)){ card.appendChild(signupBlock(n, cfg)); }
+  }
+
   var foot = el('div','notice-foot');
   var sign = el('div','notice-sign');
-  sign.appendChild(el('b', null, n.author || '义工队'));
+  sign.appendChild(el('b', null, n.author || '义工部'));
   foot.appendChild(sign);
 
   var toggle = el('button','link-btn','展开全文');
@@ -1621,6 +1896,7 @@ function noticeCard(n){
 
   var edit = el('button','link-btn','编辑');
   edit.type = 'button';
+  edit.setAttribute('data-guard','1');
   edit.addEventListener('click', function(){ editNotice(n.id); });
   foot.appendChild(edit);
 
@@ -1688,7 +1964,7 @@ function editNotice(id){
   var authorIn = el('input','input');
   authorIn.type = 'text';
   authorIn.maxLength = 24;
-  authorIn.value = src.author || ('义工队 · ' + (S.profile.nickname || '值班队长'));
+  authorIn.value = src.author || ('义工部 · ' + (S.profile.nickname || '值班队长'));
 
   var pinIn = el('input');
   pinIn.type = 'checkbox';
@@ -1697,33 +1973,71 @@ function editNotice(id){
   pinRow.appendChild(pinIn);
   pinRow.appendChild(el('span', null, '置顶这条通知，排在列表最前面'));
 
+  var cfg0 = n ? (signupCfg(n.id) || {}) : {};
+  var signChk = el('input'); signChk.type = 'checkbox'; signChk.checked = !!cfg0.open;
+  var readChk = el('input'); readChk.type = 'checkbox'; readChk.checked = !!cfg0.needRead;
+  var capIn = el('input','input'); capIn.type = 'number'; capIn.min = '0'; capIn.max = '500';
+  capIn.value = String(cfg0.cap || 0);
+  var deadIn = el('input','input'); deadIn.type = 'date'; deadIn.value = cfg0.deadline || '';
+
+  var signRow1 = el('label','check-row');
+  signRow1.appendChild(signChk);
+  signRow1.appendChild(el('span', null, '开放报名接龙，同学点一下就算报上'));
+  var signRow2 = el('label','check-row');
+  signRow2.appendChild(readChk);
+  signRow2.appendChild(el('span', null, '需要点「收到」确认，方便看谁还没看'));
+
+  var signBoxEl = el('div','signup-box');
+  signBoxEl.appendChild(el('div','signup-line','报名与回执'));
+  signBoxEl.appendChild(signRow1);
+  signBoxEl.appendChild(signRow2);
+  var signPair = el('div','stat-row');
+  signPair.style.margin = '10px 0 0';
+  var fCap = el('label','field');
+  fCap.style.flex = '1 1 110px';
+  fCap.style.margin = '0';
+  fCap.appendChild(el('span','field-label','人数上限（0 不限）'));
+  fCap.appendChild(capIn);
+  var fDead = el('label','field');
+  fDead.style.flex = '1 1 150px';
+  fDead.style.margin = '0';
+  fDead.appendChild(el('span','field-label','报名截止日期'));
+  fDead.appendChild(deadIn);
+  signPair.appendChild(fCap);
+  signPair.appendChild(fDead);
+  signBoxEl.appendChild(signPair);
+
+  var signBox = { open: signChk, cap: capIn, deadline: deadIn, read: readChk };
+
   openModal({
     title: n ? '编辑通知' : '写一则通知',
     sub: n ? '改完可以直接保存，也可以重新发放一次。' : '先存草稿也行，想好了再点「立即发放」。',
     build: function(b){
       b.appendChild(field('标题', titleIn));
       b.appendChild(field('正文', bodyIn));
-      b.appendChild(field('署名', authorIn, '显示在通知底部，例如「义工队 · 值班队长」'));
+      b.appendChild(field('署名', authorIn, '显示在通知底部，例如「义工部 · 值班队长」'));
       b.appendChild(pinRow);
+      b.appendChild(signBoxEl);
     },
     actions: [
       { label: '取消', kind: 'btn-ghost', onClick: function(c){ c(); } },
-      { label: '保存草稿', kind: 'btn-ghost', onClick: function(c){ saveNotice(c, n, 'draft', titleIn, bodyIn, authorIn, pinIn); } },
-      { label: '立即发放', kind: 'btn-primary', onClick: function(c){ saveNotice(c, n, 'published', titleIn, bodyIn, authorIn, pinIn); } }
+      { label: '保存草稿', kind: 'btn-ghost', onClick: function(c){ saveNotice(c, n, 'draft', titleIn, bodyIn, authorIn, pinIn, signBox); } },
+      { label: '立即发放', kind: 'btn-primary', onClick: function(c){ saveNotice(c, n, 'published', titleIn, bodyIn, authorIn, pinIn, signBox); } }
     ]
   });
 }
 
-function saveNotice(close, n, status, titleIn, bodyIn, authorIn, pinIn){
+function saveNotice(close, n, status, titleIn, bodyIn, authorIn, pinIn, signBox){
   var title = titleIn.value.trim();
   var body = bodyIn.value.trim();
-  var author = authorIn.value.trim() || '义工队';
+  var author = authorIn.value.trim() || '义工部';
   var pinned = pinIn.checked;
   var now = new Date().toISOString();
 
   if(title.length < 2){ toast('先给通知起个标题吧'); try{ titleIn.focus(); }catch(e){} return; }
   if(body.length < 4){ toast('正文还空着，写清楚时间和地点'); try{ bodyIn.focus(); }catch(e){} return; }
 
+  var target = n;
   if(n){
     n.title = title;
     n.body = body;
@@ -1733,7 +2047,7 @@ function saveNotice(close, n, status, titleIn, bodyIn, authorIn, pinIn){
     if(status === 'published'){ n.status = 'published'; n.publishedAt = now; }
     else{ n.status = 'draft'; }
   }else{
-    S.notices.unshift({
+    target = {
       id: uid('n'),
       title: title,
       body: body,
@@ -1742,8 +2056,10 @@ function saveNotice(close, n, status, titleIn, bodyIn, authorIn, pinIn){
       pinned: pinned,
       updatedAt: now,
       publishedAt: status === 'published' ? now : ''
-    });
+    };
+    S.notices.unshift(target);
   }
+  applySignupCfg(target.id, signBox);
   save();
   renderNotices();
   close();
@@ -1753,6 +2069,7 @@ function saveNotice(close, n, status, titleIn, bodyIn, authorIn, pinIn){
 /* SECTION: members */
 var memberQuery = '';
 var memberKlass = 'all';
+var recordQuery = '';
 
 function renderMembers(){
   var stats = $('#memberStats');
@@ -1788,7 +2105,9 @@ function renderMembers(){
     sel.appendChild(all);
   }
   var klasses = Object.keys(classes).sort();
-  if(sel.options.length - 1 !== klasses.length){
+  var optionVals = [];
+  for(var oi = 1; oi < sel.options.length; oi++){ optionVals.push(sel.options[oi].value); }
+  if(optionVals.length !== klasses.length || klasses.some(function(k, i){ return optionVals[i] !== k; })){
     while(sel.options.length > 1){ sel.remove(1); }
     klasses.forEach(function(k){
       var o = el('option', null, k);
@@ -1940,8 +2259,6 @@ function editMember(id){
   noteIn.value = src.note || '';
   noteIn.placeholder = '负责的事，例如：值岗排班';
 
-  var row = el('div','field-row');
-
   openModal({
     title: m ? '编辑成员' : '添加成员',
     sub: '姓名请与校名册一致，讨论区会按姓名自动匹配班级。',
@@ -2052,9 +2369,13 @@ function renderRecords(){
 
   var list = $('#recordList');
   list.textContent = '';
-  var items = S.records.slice().sort(function(a, b){ return a.date < b.date ? 1 : -1; });
+  var rq = recordQuery.trim().toLowerCase();
+  var items = S.records.filter(function(r){
+    if(!rq){ return true; }
+    return ((r.title || '') + ' ' + (r.place || '') + ' ' + (r.text || '') + ' ' + (r.people || []).join(' ')).toLowerCase().indexOf(rq) >= 0;
+  }).sort(function(a, b){ return a.date < b.date ? 1 : -1; });
   if(!items.length){
-    list.appendChild(emptyState('还没有活动记录', '点右上角「记一次活动」，把照片和当时的心情一起留下来。'));
+    list.appendChild(emptyState(rq ? '没搜到相关活动' : '还没有活动记录', rq ? '换个关键词试试，比如活动名称或地点。' : '点右上角「记一次活动」，把照片和当时的心情一起留下来。'));
     return;
   }
   items.forEach(function(r){ list.appendChild(recordCard(r)); });
@@ -2112,11 +2433,13 @@ function recordCard(r){
   var foot = el('div','notice-foot');
   var edit = el('button','link-btn','编辑');
   edit.type = 'button';
+  edit.setAttribute('data-guard','1');
   edit.addEventListener('click', function(){ editRecord(r.id); });
   foot.appendChild(edit);
 
   var pick = el('button','link-btn','换封面');
   pick.type = 'button';
+  pick.setAttribute('data-guard','1');
   pick.addEventListener('click', function(){ editRecord(r.id); });
   foot.appendChild(pick);
 
@@ -2321,13 +2644,14 @@ var openReplyId = null;
 function renderTalk(){
   var stats = $('#talkStats');
   stats.textContent = '';
+  var talkPosts = realPosts();
   var peopleSet = {};
-  S.posts.forEach(function(p){ peopleSet[p.nick] = true; });
+  talkPosts.forEach(function(p){ peopleSet[p.nick] = true; });
   var replies = 0;
-  S.posts.forEach(function(p){ replies += (p.replies || []).length; });
+  talkPosts.forEach(function(p){ replies += (p.replies || []).length; });
 
   var s1 = el('div','stat');
-  s1.appendChild(el('b', null, String(S.posts.length)));
+  s1.appendChild(el('b', null, String(talkPosts.length)));
   s1.appendChild(document.createTextNode(' 条发言'));
   stats.appendChild(s1);
 
@@ -2343,7 +2667,7 @@ function renderTalk(){
 
   var list = $('#talkList');
   list.textContent = '';
-  var posts = S.posts.slice().sort(function(a, b){ return a.at < b.at ? 1 : -1; });
+  var posts = talkPosts.slice().sort(function(a, b){ return a.at < b.at ? 1 : -1; });
   if(!posts.length){
     list.appendChild(emptyState('还没有人开口', '第一句话最难，但也最容易被记住。说说最近的值岗安排吧。'));
     return;
@@ -2404,7 +2728,7 @@ function postCard(p){
         save();
         renderTalk();
         toast('发言已删除');
-      }, true);
+      });
     });
     actions.appendChild(del);
   }
@@ -2501,22 +2825,24 @@ function renderHome(){
   addStat(pub, '条已发放通知');
   addStat(S.members.length, '位队员在册');
   addStat(S.records.length, '次活动记录');
-  addStat(S.posts.length, '条讨论发言');
+  addStat(realPosts().length, '条讨论发言');
+  addStat(signupTotal(), '人次报名');
 
   var c1 = $('#homeNoticeCount'); if(c1){ c1.textContent = pub + ' 条'; }
   var c2 = $('#homeMemberCount'); if(c2){ c2.textContent = S.members.length + ' 人'; }
   var c3 = $('#homeRecordCount'); if(c3){ c3.textContent = S.records.length + ' 次'; }
-  var c4 = $('#homeTalkCount'); if(c4){ c4.textContent = S.posts.length + ' 条'; }
+  var c4 = $('#homeTalkCount'); if(c4){ c4.textContent = realPosts().length + ' 条'; }
+  var c5 = $('#homeSignupCount'); if(c5){ c5.textContent = signupTotal() + ' 人次报名'; }
 
   var feed = [];
   S.notices.forEach(function(n){
     if(n.status !== 'published'){ return; }
-    feed.push({ type: '通知', title: n.title, sub: '署名 ' + (n.author || '义工队'), at: n.publishedAt || n.updatedAt, go: 'notice' });
+    feed.push({ type: '通知', title: n.title, sub: '署名 ' + (n.author || '义工部'), at: n.publishedAt || n.updatedAt, go: 'notice' });
   });
   S.records.forEach(function(r){
     feed.push({ type: '活动', title: r.title, sub: (r.place || '活动记录') + (r.people && r.people.length ? ' · ' + r.people.length + ' 人' : ''), at: (r.date || '') + 'T12:00:00', go: 'record' });
   });
-  S.posts.forEach(function(p){
+  realPosts().forEach(function(p){
     feed.push({ type: '讨论', title: p.text, sub: p.nick + (p.klass ? ' · ' + p.klass : ''), at: p.at, go: 'talk' });
   });
   feed.sort(function(a, b){ return a.at < b.at ? 1 : -1; });
@@ -2641,6 +2967,8 @@ function openDevPanel(){
       grid.appendChild(devCell('发言', S.posts.length));
       grid.appendChild(devCell('数据体积', devSize() + ' KB'));
       grid.appendChild(devCell('待同步请求', syncPending));
+      grid.appendChild(devCell('报名人次', signupTotal()));
+      grid.appendChild(devCell('控制条目', S.posts.length - realPosts().length));
       b.appendChild(grid);
 
       var ops = el('div','dev-ops');
@@ -2697,6 +3025,125 @@ function openDevPanel(){
   });
 }
 
+/* SECTION: materials */
+function signupTotal(){
+  var c = 0;
+  S.posts.forEach(function(p){ if(p.id.indexOf('sign-') === 0){ c++; } });
+  return c;
+}
+function memberActivityCount(name){
+  var c = 0;
+  S.records.forEach(function(r){ if((r.people || []).indexOf(name) >= 0){ c++; } });
+  return c;
+}
+function memberSignupCount(name){
+  var c = 0;
+  S.posts.forEach(function(p){ if(p.id.indexOf('sign-') === 0 && p.nick === name){ c++; } });
+  return c;
+}
+function csvCell(v){
+  var s = (v === null || v === undefined) ? '' : String(v);
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+function downloadCSV(name, rows){
+  var text = '\ufeff' + rows.map(function(r){ return r.map(csvCell).join(','); }).join('\r\n');
+  try{
+    var blob = new Blob([text], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = el('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+    devLogPush('导出 ' + name);
+    toast('已导出 ' + name);
+  }catch(e){
+    console.warn(e);
+    toast('下载被浏览器拦住了，换到浏览器里再试');
+  }
+}
+function stampName(base){
+  return base + '-' + todayISO() + '.csv';
+}
+function exportMembersCSV(){
+  var rows = [['姓名','班级','职务','加入时间','参与次数','服务时长','备注']];
+  S.members.slice().sort(function(a, b){ return (a.klass || '') < (b.klass || '') ? -1 : 1; })
+    .forEach(function(m){
+      rows.push([m.name, m.klass, m.role, m.joined, m.count, m.hours, m.note]);
+    });
+  downloadCSV(stampName('成员名册'), rows);
+}
+function exportHoursCSV(){
+  var rows = [['姓名','班级','职务','活动记录次数','报名次数','登记服务时长']];
+  var seen = {};
+  S.members.slice().sort(function(a, b){ return (Number(b.hours) || 0) - (Number(a.hours) || 0); })
+    .forEach(function(m){
+      seen[m.name] = true;
+      rows.push([m.name, m.klass, m.role, memberActivityCount(m.name), memberSignupCount(m.name), m.hours]);
+    });
+  S.posts.forEach(function(p){
+    if(p.id.indexOf('sign-') === 0 && p.nick && !seen[p.nick]){
+      seen[p.nick] = true;
+      rows.push([p.nick, p.klass || '未入册', '未入册', 0, memberSignupCount(p.nick), '']);
+    }
+  });
+  downloadCSV(stampName('时长汇总'), rows);
+}
+function exportSignupsCSV(){
+  var rows = [['通知标题','发布人','报名状态','报名人','班级','报名时间']];
+  var any = false;
+  S.notices.forEach(function(n){
+    var cfg = signupCfg(n.id);
+    if(!cfg || !cfg.open){ return; }
+    signupsOf(n.id).forEach(function(p){
+      any = true;
+      rows.push([n.title, n.author, deadlinePassed(cfg) ? '已截止' : '报名中', p.nick, p.klass,
+                 (dayOf(p.at) + ' ' + (function(){ var d = new Date(p.at); return pad(d.getHours()) + ':' + pad(d.getMinutes()); })())]);
+    });
+  });
+  if(!any){ rows.push(['还没有报名记录','','','','','']); }
+  downloadCSV(stampName('报名名单'), rows);
+}
+function exportNoticesCSV(){
+  var rows = [['标题','状态','发布人','发放日期','报名人数','人数上限','已确认收到','截止日期']];
+  S.notices.slice().sort(function(a, b){ return a.updatedAt < b.updatedAt ? 1 : -1; }).forEach(function(n){
+    var cfg = signupCfg(n.id) || { open: false, cap: 0, deadline: '', needRead: false };
+    rows.push([n.title, n.status === 'published' ? '已发放' : '草稿', n.author,
+               n.status === 'published' ? fmtShort(dayOf(n.publishedAt || n.updatedAt)) : '',
+               cfg.open ? signupsOf(n.id).length : '', cfg.cap || '不限',
+               cfg.needRead ? readsOf(n.id).length : '', cfg.deadline || '']);
+  });
+  downloadCSV(stampName('通知清单'), rows);
+}
+function openMaterials(){
+  openModal({
+    title: '常用材料',
+    sub: '导出的是 CSV 文件，用 Excel 或 WPS 打开不会乱码。微信里可能下载不了文件，建议用浏览器打开本站再导出。',
+    build: function(b){
+      var grid = el('div','material-grid');
+      var items = [
+        ['成员名册','姓名、班级、职务、时长', exportMembersCSV],
+        ['时长汇总','活动次数、报名数、登记时长', exportHoursCSV],
+        ['报名名单','每条通知报了谁、什么时候报的', exportSignupsCSV],
+        ['通知清单','状态、发布人、回执情况', exportNoticesCSV]
+      ];
+      items.forEach(function(it){
+        var btn = el('button','material-btn');
+        btn.type = 'button';
+        btn.appendChild(el('strong', null, it[0]));
+        btn.appendChild(el('span', null, it[1]));
+        btn.addEventListener('click', function(){ it[2](); });
+        grid.appendChild(btn);
+      });
+      b.appendChild(grid);
+      b.appendChild(el('p','field-hint','当前站内数据：通知 ' + S.notices.length + ' 条 · 成员 ' + S.members.length + ' 人 · 活动 ' + S.records.length + ' 次 · 发言 ' + realPosts().length + ' 条 · 报名 ' + signupTotal() + ' 人次。'));
+    },
+    actions: [ { label: '关闭', kind: 'btn-ghost', onClick: function(c){ c(); } } ]
+  });
+}
+
 /* SECTION: init */
 function renderAll(){
   renderNotices();
@@ -2710,10 +3157,10 @@ function renderAll(){
 function bindEvents(){
   document.addEventListener('click', function(e){
     var g = (e.target && e.target.closest) ? e.target.closest('[data-guard]') : null;
-    if(!g || adminOk()){ return; }
+    if(!g || leaderAllowed()){ return; }
     e.preventDefault();
     e.stopPropagation();
-    openAdmin(function(){ g.removeAttribute('data-guard'); g.click(); });
+    openLeaderGate(function(){ g.click(); });
   }, true);
 
   var motto = $('#talkMotto');
@@ -2735,6 +3182,26 @@ function bindEvents(){
   }
   var devChip = $('#devChip');
   if(devChip){ devChip.addEventListener('click', openDevPanel); }
+
+  var homeRefresh = $('#homeRefresh');
+  if(homeRefresh){
+    homeRefresh.addEventListener('click', function(){
+      if(!CLOUD){ toast('本地模式，数据就在这台设备里'); return; }
+      homeRefresh.disabled = true;
+      homeRefresh.textContent = '刷新中…';
+      loadCloud().then(function(){
+        renderAll();
+        devLogPush('手动刷新成功');
+        toast('已是最新');
+      }).catch(function(e){
+        devLogPush('手动刷新失败：' + (e && e.message ? e.message : e));
+        toast('刷新失败，检查一下网络');
+      }).then(function(){
+        var btn = $('#homeRefresh');
+        if(btn){ btn.disabled = false; btn.textContent = '刷新'; }
+      });
+    });
+  }
 
   document.addEventListener('click', function(e){
     var b = e.target.closest('[data-go]');
@@ -2767,6 +3234,16 @@ function bindEvents(){
     memberKlass = e.target.value;
     renderMembers();
   });
+
+  $('#noticeSearch').addEventListener('input', function(e){
+    noticeQuery = e.target.value;
+    renderNotices();
+  });
+  $('#recordSearch').addEventListener('input', function(e){
+    recordQuery = e.target.value;
+    renderRecords();
+  });
+  $('#materialsBtn').addEventListener('click', openMaterials);
 
   $('#talkInput').addEventListener('input', updateTalkCount);
   $('#talkInput').addEventListener('keydown', function(e){

@@ -1,7 +1,7 @@
 {
   "name": "南开义工之家",
   "short_name": "义工之家",
-  "description": "天津市南开中学义工服务队：通知、成员、活动记录与讨论",
+  "description": "天津市南开中学滨海生态城学校义工部：通知、成员、活动记录与讨论",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
