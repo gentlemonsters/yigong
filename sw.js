@@ -1,34 +1,18 @@
 /* ============================================================
- * 南开义工之家 · Service Worker
- * 作用：缓存应用外壳（HTML/CSS/JS/图标），实现秒开与离线可用。
- * 策略：静态资源缓存优先 + 后台更新；Supabase API 始终走网络。
- * 数据本身由原站的 localStorage 双写负责，SW 不碰数据。
+ * 南开义工之家 · Service Worker（单文件版）
+ * 作用：缓存单文件页面与图标，实现秒开与离线可用。
+ * 策略：页面导航网络优先（发新版立即生效）；图标等静态资源缓存优先。
+ * 注意：本版 CSS 与全部 JS 已内联进 index.html，不再单独缓存 js/、css/。
  * ============================================================ */
-var CACHE = 'yigong-shell-v3';
+var CACHE = 'yigong-shell-v4';
 var SHELL = [
   './',
   './index.html',
-  './config.js',
   './manifest.webmanifest',
-  './css/style.css',
   './favicon.svg',
   './icon-192.png',
   './icon-512.png',
-  './apple-touch-icon.png',
-  './og-cover.png',
-  './js/emblem-data.js',
-  './js/core.js',
-  './js/permission.js',
-  './js/ui.js',
-  './js/shell.js',
-  './js/notices.js',
-  './js/members.js',
-  './js/records.js',
-  './js/talk.js',
-  './js/home.js',
-  './js/materials.js',
-  './js/main.js',
-  './js/enhance.js'
+  './apple-touch-icon.png'
 ];
 
 self.addEventListener('install', function(e){
@@ -55,9 +39,7 @@ self.addEventListener('fetch', function(e){
   var req = e.request;
   var url = new URL(req.url);
 
-  // 跨域请求（Supabase 等）不缓存，直接走网络
   if(url.origin !== self.location.origin){ return; }
-  // 非 GET 不处理
   if(req.method !== 'GET'){ return; }
 
   // 页面导航：网络优先，保证发新版后用户能立即拿到新 HTML；断网时回退缓存

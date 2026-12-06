@@ -617,6 +617,43 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
 .material-btn strong{font-family:var(--serif);font-size:14.5px;letter-spacing:.04em;font-weight:600}
 .material-btn span{font-size:11.5px;line-height:1.6;color:var(--muted)}
 
+/* SECTION: shift */
+.shift{display:flex;flex-direction:column;gap:11px}
+.shift-top{display:flex;align-items:flex-start;gap:13px;min-width:0}
+.shift-date{
+  flex:0 0 auto;width:58px;padding:7px 0 8px;border-radius:12px;text-align:center;
+  background:rgba(227,192,141,.09);border:1px solid rgba(227,192,141,.26);
+}
+.shift-date b{display:block;font-family:var(--serif);font-size:18px;color:var(--gold-l);font-weight:600;line-height:1.25;letter-spacing:.02em}
+.shift-date span{display:block;font-size:10.5px;color:var(--faint);letter-spacing:.1em;margin-top:1px}
+.shift-main{flex:1 1 0;min-width:0}
+.shift-time{font-family:var(--serif);font-size:12.5px;line-height:1.6;color:rgba(247,239,246,.82);letter-spacing:.06em}
+.shift-time em{font-style:normal;font-family:inherit;font-size:11.5px;color:var(--faint);margin-left:7px;letter-spacing:.02em}
+.shift-main h3{
+  margin:3px 0 0;font-family:var(--serif);font-size:17px;line-height:1.5;
+  letter-spacing:.03em;font-weight:600;word-break:break-word;
+}
+.shift-place{margin:3px 0 0;font-size:12px;color:var(--muted);line-height:1.6}
+.shift-quota{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;color:rgba(247,239,246,.8)}
+.shift-quota b{font-family:var(--serif);font-size:16px;color:var(--gold-l);font-weight:600}
+.shift-people{font-size:12px;line-height:1.9;color:var(--muted);word-break:break-word}
+.shift-people-sub{color:rgba(227,192,141,.85);font-size:11.5px}
+#shiftList{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.shift-note{margin:0;font-size:12px;line-height:1.7;color:var(--faint);word-break:break-word}
+.shift-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:10px;border-top:1px solid rgba(247,239,246,.08)}
+.shift-actions .link-btn:first-of-type{margin-left:auto}
+.check-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.shift-check-row{
+  display:flex;align-items:center;gap:11px;padding:10px 13px;border-radius:11px;cursor:pointer;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);
+}
+.shift-check-row input[type=checkbox]{width:20px;height:20px;flex:0 0 auto;accent-color:#D3A65F;cursor:pointer}
+.shift-check-row input[type=checkbox]:disabled{cursor:not-allowed}
+.shift-check-who{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.shift-check-who b{font-family:var(--serif);font-size:14.5px;letter-spacing:.04em;font-weight:600}
+.shift-check-who span{font-size:11px;color:var(--faint)}
+.shift-check-side{flex:0 0 auto;font-size:11.5px;color:var(--faint)}
+
 /* SECTION: responsive */
 @media (max-width:860px){
   .record{grid-template-columns:1fr;gap:14px}
@@ -699,6 +736,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
       </header>
       <nav class="tabs" id="tabs" aria-label="主要导航" role="tablist">
         <button class="tab is-active" id="tab-home" type="button" data-go="home" role="tab" aria-selected="true" aria-controls="view-home">首页</button>
+        <button class="tab" id="tab-shift" type="button" data-go="shift" role="tab" aria-selected="false" aria-controls="view-shift" tabindex="-1">值班</button>
         <button class="tab" id="tab-notice" type="button" data-go="notice" role="tab" aria-selected="false" aria-controls="view-notice" tabindex="-1">通知</button>
         <button class="tab" id="tab-member" type="button" data-go="member" role="tab" aria-selected="false" aria-controls="view-member" tabindex="-1">成员</button>
         <button class="tab" id="tab-record" type="button" data-go="record" role="tab" aria-selected="false" aria-controls="view-record" tabindex="-1">记录</button>
@@ -734,34 +772,40 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
         <div class="stat-row" id="homeStats"></div>
 
         <div class="home-grid">
-          <button class="home-card" type="button" data-go="notice">
+          <button class="home-card" type="button" data-go="shift">
             <span class="home-card-no">01</span>
+            <strong>值班排班</strong>
+            <em>哪天、几点、做什么，点一下报名</em>
+            <span class="home-card-count" id="homeShiftCount">0 班待值</span>
+          </button>
+          <button class="home-card" type="button" data-go="notice">
+            <span class="home-card-no">02</span>
             <strong>工作通知</strong>
             <em>排班、招募、登记，统一发放</em>
             <span class="home-card-count" id="homeNoticeCount">0 条</span>
           </button>
           <button class="home-card" type="button" data-go="member">
-            <span class="home-card-no">02</span>
+            <span class="home-card-no">03</span>
             <strong>成员档案</strong>
             <em>姓名与班级在册，随时可改</em>
             <span class="home-card-count" id="homeMemberCount">0 人</span>
           </button>
           <button class="home-card" type="button" data-go="record">
-            <span class="home-card-no">03</span>
+            <span class="home-card-no">04</span>
             <strong>活动记录</strong>
             <em>照片与文字，留下每一次到岗</em>
             <span class="home-card-count" id="homeRecordCount">0 次</span>
           </button>
           <button class="home-card" type="button" data-go="talk">
-            <span class="home-card-no">04</span>
+            <span class="home-card-no">05</span>
             <strong>讨论区</strong>
             <em>实名发言，报名与换班都在这里</em>
             <span class="home-card-count" id="homeTalkCount">0 条</span>
           </button>
           <button class="home-card" type="button" id="materialsBtn">
-            <span class="home-card-no">05</span>
+            <span class="home-card-no">06</span>
             <strong>常用材料</strong>
-            <em>成员名册、时长汇总、报名名单导出</em>
+            <em>名册、时长、值班表与报名名单导出</em>
             <span class="home-card-count" id="homeSignupCount">0 人报名</span>
           </button>
         </div>
@@ -772,6 +816,25 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
           <button class="link-btn" type="button" id="homeRefresh">刷新</button>
         </div>
         <div class="list" id="homeFeed"></div>
+      </section>
+
+      <!-- SECTION: shift view -->
+      <section class="view" id="view-shift" role="tabpanel" aria-labelledby="tab-shift" aria-hidden="true">
+        <div class="view-head">
+          <div>
+            <h2>值班排班</h2>
+            <p>每一次值岗都排在这里：哪天、几点、做什么、还差几个人。点一下「我要值班」就算报上，值完由部长点名、一键结算时长。</p>
+            <p class="perm-note">排班、点名和结算需要部长权限；报名、取消报名所有人都可以。</p>
+          </div>
+          <button class="btn btn-primary" type="button" id="newShiftBtn" data-guard="1">排一班</button>
+        </div>
+        <div class="stat-row" id="shiftStats"></div>
+        <div class="chips" id="shiftFilter">
+          <button class="chip is-on" type="button" data-filter="upcoming">待值班</button>
+          <button class="chip" type="button" data-filter="past">已结束</button>
+          <button class="chip" type="button" data-filter="all">全部</button>
+        </div>
+        <div class="list" id="shiftList"></div>
       </section>
 
       <!-- SECTION: notice view -->
@@ -1217,7 +1280,9 @@ function metaId(prefix, noticeId, who){
 }
 function isMetaPost(p){
   if(!p || !p.id){ return false; }
-  return p.id.indexOf('cfg-') === 0 || p.id.indexOf('sign-') === 0 || p.id.indexOf('read-') === 0;
+  var id = String(p.id);
+  return id.indexOf('cfg-') === 0 || id.indexOf('sign-') === 0 || id.indexOf('read-') === 0 ||
+         id.indexOf('shift-') === 0 || id.indexOf('shiftgo-') === 0;
 }
 function realPosts(){
   return S.posts.filter(function(p){ return !isMetaPost(p); });
@@ -1746,9 +1811,10 @@ function enterApp(){
 
 /* SECTION: nav */
 var currentView = 'home';
-var ROUTES = ['home','notice','member','record','talk'];
+var ROUTES = ['home','shift','notice','member','record','talk'];
 var ROUTE_TITLES = {
   home: '南开义工之家 · 天津市南开中学滨海生态城学校义工部',
+  shift: '值班排班 · 南开义工之家',
   notice: '工作通知 · 南开义工之家',
   member: '成员档案 · 南开义工之家',
   record: '活动记录 · 南开义工之家',
@@ -3001,12 +3067,18 @@ function renderHome(){
   }
 
   var pub = S.notices.filter(function(n){ return n.status === 'published'; }).length;
+  var shiftN = 0;
+  if(typeof shiftRows === 'function'){
+    shiftRows().forEach(function(sh){ if(!shiftPast(sh) && !sh.settled){ shiftN++; } });
+  }
+  addStat(shiftN, '个待值班');
   addStat(pub, '条已发放通知');
   addStat(S.members.length, '位队员在册');
   addStat(S.records.length, '次活动记录');
   addStat(realPosts().length, '条讨论发言');
   addStat(signupTotal(), '人次报名');
 
+  var c0 = $('#homeShiftCount'); if(c0){ c0.textContent = shiftN + ' 班待值'; }
   var c1 = $('#homeNoticeCount'); if(c1){ c1.textContent = pub + ' 条'; }
   var c2 = $('#homeMemberCount'); if(c2){ c2.textContent = S.members.length + ' 人'; }
   var c3 = $('#homeRecordCount'); if(c3){ c3.textContent = S.records.length + ' 次'; }
@@ -3314,6 +3386,7 @@ function openMaterials(){
       var items = [
         ['成员名册','姓名、班级、职务、时长', exportMembersCSV],
         ['时长汇总','活动次数、报名数、登记时长', exportHoursCSV],
+        ['值班表','日期、岗位、报名与签到情况', exportShiftsCSV],
         ['报名名单','每条通知报了谁、什么时候报的', exportSignupsCSV],
         ['通知清单','状态、发布人、回执情况', exportNoticesCSV]
       ];
@@ -3326,7 +3399,7 @@ function openMaterials(){
         grid.appendChild(btn);
       });
       b.appendChild(grid);
-      b.appendChild(el('p','field-hint','当前站内数据：通知 ' + S.notices.length + ' 条 · 成员 ' + S.members.length + ' 人 · 活动 ' + S.records.length + ' 次 · 发言 ' + realPosts().length + ' 条 · 报名 ' + signupTotal() + ' 人次。'));
+      b.appendChild(el('p','field-hint','当前站内数据：值班 ' + shiftRows().length + ' 班 · 通知 ' + S.notices.length + ' 条 · 成员 ' + S.members.length + ' 人 · 活动 ' + S.records.length + ' 次 · 发言 ' + realPosts().length + ' 条 · 报名 ' + signupTotal() + ' 人次。'));
     },
     actions: [ { label: '关闭', kind: 'btn-ghost', onClick: function(c){ c(); } } ]
   });
@@ -3336,11 +3409,614 @@ function openMaterials(){
 </script>
   <script>
 /* ============================================================
+ * shifts.js — 值班排班：班次、报名、点名签到、一键结时长、导出
+ * ------------------------------------------------------------
+ * 存储策略：复用 yigong_posts 表（KV），与既有 cfg- / sign- / read-
+ * 前缀完全一致，不需要新建数据表、不需要改 config.js、不需要动权限配置。
+ *   shift-<sid>              班次定义（JSON）
+ *   shiftgo-<sid>-<hash>     报名 / 签到记录（JSON）
+ * 因此 save() 的增量同步引擎自动接管，离线缓存与多端同步都是现成的。
+ * ============================================================ */
+/* SECTION: shifts model */
+var SHIFT_PREFIX = 'shift-';
+var SHIFTGO_PREFIX = 'shiftgo-';
+var WEEK_CN = ['周日','周一','周二','周三','周四','周五','周六'];
+
+function shiftRowToObj(p){
+  var o = {};
+  try{ o = JSON.parse(p.text || '{}'); }catch(e){ o = {}; }
+  return {
+    id: String(p.id).slice(SHIFT_PREFIX.length),
+    date: o.date || '',
+    start: o.start || '',
+    end: o.end || '',
+    post: o.post || '',
+    place: o.place || '',
+    quota: Math.max(0, Number(o.quota) || 0),
+    note: o.note || '',
+    closed: !!o.closed,
+    settled: !!o.settled,
+    createdAt: o.createdAt || p.at || ''
+  };
+}
+
+function shiftRows(){
+  var out = [];
+  for(var i = 0; i < S.posts.length; i++){
+    var p = S.posts[i];
+    if(String(p.id).indexOf(SHIFT_PREFIX) !== 0){ continue; }
+    out.push(shiftRowToObj(p));
+  }
+  out.sort(function(a, b){
+    if(a.date !== b.date){ return a.date < b.date ? -1 : 1; }
+    return a.start < b.start ? -1 : (a.start > b.start ? 1 : 0);
+  });
+  return out;
+}
+
+function shiftGet(sid){
+  var row = findPostById(SHIFT_PREFIX + sid);
+  return row ? shiftRowToObj(row) : null;
+}
+
+function shiftSave(sh){
+  var id = SHIFT_PREFIX + sh.id;
+  var row = findPostById(id);
+  var now = new Date().toISOString();
+  var payload = {
+    date: sh.date, start: sh.start, end: sh.end,
+    post: sh.post, place: sh.place,
+    quota: Math.max(0, Number(sh.quota) || 0),
+    note: sh.note || '',
+    closed: !!sh.closed,
+    settled: !!sh.settled,
+    createdAt: sh.createdAt || now
+  };
+  if(!row){
+    S.posts.push({
+      id: id, nick: '', klass: '', text: JSON.stringify(payload),
+      at: now, likes: 0, liked: false, replies: []
+    });
+  }else{
+    row.text = JSON.stringify(payload);
+    row.at = now;
+  }
+}
+
+function shiftRemove(sid){
+  var pre = SHIFT_PREFIX + sid;
+  var goPre = SHIFTGO_PREFIX + sid + '-';
+  S.posts = S.posts.filter(function(p){
+    var id = String(p.id);
+    if(id === pre){ return false; }
+    if(id.indexOf(goPre) === 0){ return false; }
+    return true;
+  });
+}
+
+/* ---------- 报名 / 签到 ---------- */
+function shiftGoId(sid, nick){ return SHIFTGO_PREFIX + sid + '-' + hash32(nick); }
+
+function shiftGos(sid){
+  var pre = SHIFTGO_PREFIX + sid + '-';
+  var out = [];
+  for(var i = 0; i < S.posts.length; i++){
+    var p = S.posts[i];
+    if(String(p.id).indexOf(pre) !== 0){ continue; }
+    var o = {};
+    try{ o = JSON.parse(p.text || '{}'); }catch(e){ o = {}; }
+    out.push({
+      rowId: p.id,
+      nick: p.nick || o.nick || '',
+      klass: p.klass || '',
+      at: p.at || o.at || '',
+      checked: !!o.checked,
+      checkedAt: o.checkedAt || '',
+      settled: !!o.settled,
+      hours: Number(o.hours) || 0
+    });
+  }
+  out.sort(function(a, b){ return a.at < b.at ? -1 : 1; });
+  return out;
+}
+
+function myShiftGo(sid){
+  if(!S.profile.nickname){ return null; }
+  return findPostById(shiftGoId(sid, S.profile.nickname));
+}
+
+function shiftFull(sh){ return !!(sh.quota > 0 && shiftGos(sh.id).length >= sh.quota); }
+function shiftPast(sh){ return !!sh.date && sh.date < todayISO(); }
+
+function toggleShiftGo(sh){
+  requireNick(function(){
+    var id = shiftGoId(sh.id, S.profile.nickname);
+    if(findPostById(id)){
+      S.posts = S.posts.filter(function(x){ return x.id !== id; });
+      save();
+      renderShifts();
+      renderHome();
+      toast('已取消这一班的报名');
+      return;
+    }
+    if(sh.closed){ toast('这一班已经停止报名了'); return; }
+    if(shiftPast(sh)){ toast('这一班已经结束了'); return; }
+    if(shiftFull(sh)){ toast('名额已经报满，可以找部长加人'); return; }
+    var now = new Date().toISOString();
+    S.posts.push({
+      id: id,
+      nick: S.profile.nickname,
+      klass: S.profile.klass || '',
+      text: JSON.stringify({ sid: sh.id, nick: S.profile.nickname, at: now, checked: false, settled: false, hours: 0 }),
+      at: now, likes: 0, liked: false, replies: []
+    });
+    save();
+    renderShifts();
+    renderHome();
+    toast('报名成功，' + S.profile.nickname);
+  });
+}
+
+function setGoChecked(rowId, on){
+  var row = findPostById(rowId);
+  if(!row){ return; }
+  var o = {};
+  try{ o = JSON.parse(row.text || '{}'); }catch(e){ o = {}; }
+  o.checked = !!on;
+  o.checkedAt = on ? new Date().toISOString() : '';
+  row.text = JSON.stringify(o);
+}
+
+/* ---------- 时长 ---------- */
+function shiftMinutesOf(sh){
+  function toMin(t){
+    var a = String(t || '').split(':');
+    return (parseInt(a[0], 10) || 0) * 60 + (parseInt(a[1], 10) || 0);
+  }
+  var d = toMin(sh.end) - toMin(sh.start);
+  if(d <= 0 && sh.start && sh.end){ d += 1440; }   // 跨夜班
+  return d > 0 ? d : 0;
+}
+function shiftHoursOf(sh){
+  var mins = shiftMinutesOf(sh);
+  return Math.round(mins / 60 * 100) / 100;
+}
+function fmtHours(h){
+  if(!h){ return '0'; }
+  return (String(h).indexOf('.') >= 0) ? String(h).replace(/\.0+$/, '') : String(h);
+}
+
+/* ---------- 结算 ---------- */
+function openSettle(sh){
+  if(sh.settled){ toast('这一班已经结算过了'); return; }
+  var gos = shiftGos(sh.id);
+  var ready = gos.filter(function(g){ return g.checked && !g.settled; });
+  if(!ready.length){ toast('还没有人签到，先点名再结算'); return; }
+
+  var h = shiftHoursOf(sh);
+  var names = ready.map(function(g){ return g.nick; });
+  var offBook = names.filter(function(n){ return !findMemberByName(n); });
+
+  openModal({
+    title: '结算这一班的时长',
+    sub: (sh.date ? fmtDateCN(sh.date) : '') + ' ' + sh.start + '–' + sh.end + (sh.post ? ' · ' + sh.post : ''),
+    build: function(b){
+      var box = el('div','signup-box');
+      box.appendChild(el('div','signup-line','本次结算'));
+      box.appendChild(el('div','signup-names','每人 +' + fmtHours(h) + ' 小时、参与次数 +1'));
+      box.appendChild(el('div','signup-names','已签到：' + names.join('、')));
+      if(offBook.length){
+        box.appendChild(el('div','signup-names','未在成员档案：' + offBook.join('、') + '（这部分不会计入，请先补进名册）'));
+      }
+      b.appendChild(box);
+      b.appendChild(el('p','field-hint','结算后这一班会标记为「已结算」，不能重复加时长。若要更正，请到成员档案里手动改。'));
+    },
+    actions: [
+      { label: '取消', kind: 'btn-ghost', onClick: function(c){ c(); } },
+      { label: '确认结算', kind: 'btn-primary', onClick: function(c){
+        var done = 0, skipped = [];
+        ready.forEach(function(g){
+          var m = findMemberByName(g.nick);
+          var row = findPostById(g.rowId);
+          if(row){
+            var o = {};
+            try{ o = JSON.parse(row.text || '{}'); }catch(e){ o = {}; }
+            o.settled = true;
+            o.hours = h;
+            row.text = JSON.stringify(o);
+          }
+          if(m){
+            m.hours = Math.round(((Number(m.hours) || 0) + h) * 100) / 100;
+            m.count = (Number(m.count) || 0) + 1;
+            done++;
+          }else{
+            skipped.push(g.nick);
+          }
+        });
+        var cur = shiftGet(sh.id);
+        if(cur){ cur.settled = true; shiftSave(cur); }
+        save();
+        renderShifts();
+        renderMembers();
+        renderHome();
+        c();
+        if(skipped.length){
+          toast('已结算 ' + done + ' 人；' + skipped.length + ' 人不在名册，未计入');
+        }else{
+          toast('已结算 ' + done + ' 人，每人 +' + fmtHours(h) + ' 小时，可在「已结束」里回看');
+        }
+      } }
+    ]
+  });
+}
+
+/* ---------- 点名 ---------- */
+function openCheck(sh){
+  var gos = shiftGos(sh.id);
+  if(!gos.length){ toast('这一班还没有人报名'); return; }
+  var boxes = [];
+  var list = el('div','check-list');
+
+  gos.forEach(function(g){
+    var row = el('label','shift-check-row');
+    var ck = el('input');
+    ck.type = 'checkbox';
+    ck.checked = g.checked;
+    ck.disabled = g.settled;
+    row.appendChild(ck);
+    var who = el('div','shift-check-who');
+    who.appendChild(el('b', null, g.nick));
+    if(g.klass){ who.appendChild(el('span', null, g.klass)); }
+    row.appendChild(who);
+    var side = el('span','shift-check-side', g.settled ? '已结算' : (g.checked ? '已签到' : '未签到'));
+    if(g.settled){ side.style.color = 'rgba(227,192,141,.85)'; }
+    row.appendChild(side);
+    list.appendChild(row);
+    boxes.push({ ck: ck, rowId: g.rowId, side: side });
+  });
+
+  openModal({
+    title: '点名签到',
+    sub: (sh.date ? fmtDateCN(sh.date) : '') + ' ' + sh.start + '–' + sh.end + (sh.post ? ' · ' + sh.post : '') + '　勾选已经到岗的同学。',
+    build: function(b){
+      b.appendChild(list);
+      b.appendChild(el('p','field-hint','勾选只是记录到岗，不会自动加时长。点名完成后回到卡片点「结算时长」再统一计入。'));
+    },
+    actions: [
+      { label: '取消', kind: 'btn-ghost', onClick: function(c){ c(); } },
+      { label: '保存点名', kind: 'btn-primary', onClick: function(c){
+        var on = 0;
+        boxes.forEach(function(x){
+          setGoChecked(x.rowId, x.ck.checked);
+          if(x.ck.checked){ on++; }
+        });
+        save();
+        renderShifts();
+        c();
+        toast('已记录到场 ' + on + ' 人');
+      } }
+    ]
+  });
+}
+
+/* ---------- 编辑班次 ---------- */
+function editShift(sid){
+  var sh = sid ? shiftGet(sid) : null;
+  var src = sh || { date: todayISO(), start: '12:00', end: '14:00', post: '', place: '', quota: 0, note: '', closed: false, settled: false };
+
+  var dateIn = el('input','input');
+  dateIn.type = 'date';
+  dateIn.value = src.date || todayISO();
+
+  var startIn = el('input','input');
+  startIn.type = 'time';
+  startIn.value = src.start || '12:00';
+
+  var endIn = el('input','input');
+  endIn.type = 'time';
+  endIn.value = src.end || '14:00';
+
+  var postIn = el('input','input');
+  postIn.type = 'text';
+  postIn.maxLength = 24;
+  postIn.value = src.post || '';
+  postIn.placeholder = '例如：图书角整理';
+
+  var placeIn = el('input','input');
+  placeIn.type = 'text';
+  placeIn.maxLength = 24;
+  placeIn.value = src.place || '';
+  placeIn.placeholder = '例如：图书馆二层';
+
+  var quotaIn = el('input','input');
+  quotaIn.type = 'number';
+  quotaIn.min = '0';
+  quotaIn.max = '99';
+  quotaIn.value = String(src.quota || 0);
+
+  var noteIn = el('input','input');
+  noteIn.type = 'text';
+  noteIn.maxLength = 40;
+  noteIn.value = src.note || '';
+  noteIn.placeholder = '要带的东西、集合地点等，可留空';
+
+  var closeChk = el('input');
+  closeChk.type = 'checkbox';
+  closeChk.checked = !!src.closed;
+  var closeRow = el('label','check-row');
+  closeRow.appendChild(closeChk);
+  closeRow.appendChild(el('span', null, '停止报名（已报名的同学保留）'));
+
+  var timePair = el('div','stat-row');
+  timePair.style.margin = '0 0 14px';
+  [['开始', startIn], ['结束', endIn]].forEach(function(pair){
+    var f = el('label','field');
+    f.style.flex = '1 1 120px';
+    f.style.margin = '0';
+    f.appendChild(el('span','field-label', pair[0]));
+    f.appendChild(pair[1]);
+    timePair.appendChild(f);
+  });
+
+  openModal({
+    title: sh ? '修改这一班' : '排一班',
+    sub: '写清楚日期、时段和岗位，同学就能在「值班」里直接报名。',
+    build: function(b){
+      b.appendChild(field('日期', dateIn));
+      b.appendChild(timePair);
+      b.appendChild(field('岗位', postIn));
+      b.appendChild(field('地点', placeIn));
+      b.appendChild(field('名额（0 表示不限）', quotaIn));
+      b.appendChild(field('备注', noteIn));
+      b.appendChild(closeRow);
+    },
+    actions: [
+      { label: '取消', kind: 'btn-ghost', onClick: function(c){ c(); } },
+      { label: sh ? '保存' : '排上班', kind: 'btn-primary', onClick: function(c){
+        var date = dateIn.value;
+        var start = startIn.value;
+        var end = endIn.value;
+        var post = postIn.value.trim();
+        if(!date){ toast('先选个日期'); try{ dateIn.focus(); }catch(e){} return; }
+        if(!start || !end){ toast('开始和结束时间都要填'); return; }
+        if(!post){ toast('写一下这一班做什么'); try{ postIn.focus(); }catch(e){} return; }
+
+        var data = {
+          id: sh ? sh.id : uid('sh'),
+          date: date,
+          start: start,
+          end: end,
+          post: post,
+          place: placeIn.value.trim(),
+          quota: Math.max(0, parseInt(quotaIn.value, 10) || 0),
+          note: noteIn.value.trim(),
+          closed: closeChk.checked,
+          settled: sh ? !!sh.settled : false,
+          createdAt: sh ? sh.createdAt : new Date().toISOString()
+        };
+        shiftSave(data);
+        save();
+        renderShifts();
+        renderHome();
+        c();
+        toast(sh ? '这一班已更新' : '已排班，同学可以报名了');
+      } }
+    ]
+  });
+}
+
+/* ---------- 渲染 ---------- */
+var shiftFilter = 'upcoming';
+
+function shiftState(sh){
+  if(sh.settled){ return { key:'settled', text:'已结算', cls:'badge-ok' }; }
+  if(shiftPast(sh)){ return { key:'past', text:'已结束', cls:'badge-draft' }; }
+  if(sh.closed){ return { key:'closed', text:'已停止报名', cls:'badge-draft' }; }
+  if(shiftFull(sh)){ return { key:'full', text:'名额已满', cls:'badge-draft' }; }
+  return { key:'open', text:'报名中', cls:'badge-ok' };
+}
+
+function renderShifts(){
+  var stats = $('#shiftStats');
+  var list = $('#shiftList');
+  if(!list){ return; }
+
+  var all = shiftRows();
+  var upcoming = all.filter(function(sh){ return !shiftPast(sh) && !sh.settled; });
+  var soonEnd = (function(){
+    var d = new Date();
+    d.setDate(d.getDate() + 7);
+    return dayOf(d);
+  })();
+  var soon = all.filter(function(sh){ return sh.date >= todayISO() && sh.date <= soonEnd; });
+  var pending = all.filter(function(sh){
+    if(sh.settled){ return false; }
+    return shiftGos(sh.id).some(function(g){ return g.checked && !g.settled; });
+  });
+  var settledHours = 0;
+  all.forEach(function(sh){
+    if(!sh.settled){ return; }
+    settledHours += shiftHoursOf(sh) * shiftGos(sh.id).filter(function(g){ return g.checked; }).length;
+  });
+
+  if(stats){
+    stats.textContent = '';
+    var s1 = el('div','stat');
+    s1.appendChild(el('b', null, String(upcoming.length)));
+    s1.appendChild(document.createTextNode(' 个待值班'));
+    stats.appendChild(s1);
+
+    var s2 = el('div','stat');
+    s2.appendChild(el('b', null, String(soon.length)));
+    s2.appendChild(document.createTextNode(' 班近七日'));
+    stats.appendChild(s2);
+
+    var s3 = el('div','stat');
+    s3.appendChild(el('b', null, String(pending.length)));
+    s3.appendChild(document.createTextNode(' 班待结算'));
+    stats.appendChild(s3);
+
+    var s4 = el('div','stat');
+    s4.appendChild(document.createTextNode('已结算 '));
+    s4.appendChild(el('b', null, fmtHours(Math.round(settledHours * 100) / 100)));
+    s4.appendChild(document.createTextNode(' 小时'));
+    stats.appendChild(s4);
+  }
+
+  var items = all.filter(function(sh){
+    if(shiftFilter === 'past'){ return shiftPast(sh) || sh.settled; }
+    if(shiftFilter === 'all'){ return true; }
+    return !shiftPast(sh) && !sh.settled;
+  });
+  if(shiftFilter === 'past'){ items = items.slice().reverse(); }
+
+  list.textContent = '';
+  if(!items.length){
+    list.appendChild(emptyState(
+      shiftFilter === 'past' ? '还没有结束的班' : '还没有排班',
+      shiftFilter === 'past' ? '值过的班会出现在这里，结算后也会归档。' : '点右上角「排一班」，把下一次值岗定下来，同学就能直接报名。'
+    ));
+    return;
+  }
+
+  items.forEach(function(sh){ list.appendChild(shiftCard(sh)); });
+}
+
+function shiftCard(sh){
+  var card = el('article','card shift');
+  var gos = shiftGos(sh.id);
+  var state = shiftState(sh);
+  var mine = myShiftGo(sh.id);
+  var hours = shiftHoursOf(sh);
+
+  var top = el('div','shift-top');
+  var dateBox = el('div','shift-date');
+  dateBox.appendChild(el('b', null, fmtShort(sh.date) || '—'));
+  dateBox.appendChild(el('span', null, weekdayCN(sh.date)));
+  top.appendChild(dateBox);
+
+  var main = el('div','shift-main');
+  var timeEl = el('div','shift-time');
+  timeEl.appendChild(document.createTextNode(sh.start + ' — ' + sh.end));
+  if(hours){ timeEl.appendChild(el('em', null, fmtHours(hours) + ' 小时')); }
+  main.appendChild(timeEl);
+  main.appendChild(el('h3', null, sh.post || '未命名岗位'));
+  if(sh.place){ main.appendChild(el('p','shift-place','地点：' + sh.place)); }
+  top.appendChild(main);
+  card.appendChild(top);
+
+  var metaRow = el('div','shift-quota');
+  metaRow.appendChild(document.createTextNode('报名 '));
+  metaRow.appendChild(el('b', null, String(gos.length)));
+  metaRow.appendChild(document.createTextNode(sh.quota > 0 ? ' / ' + sh.quota + ' 人' : ' 人（不限）'));
+  var badge = el('span','badge ' + state.cls, state.text);
+  badge.style.marginLeft = 'auto';
+  metaRow.appendChild(badge);
+  card.appendChild(metaRow);
+
+  var checkedCount = gos.filter(function(g){ return g.checked; }).length;
+  if(gos.length){
+    var names = el('div','shift-people');
+    names.appendChild(document.createTextNode('报名：' + gos.map(function(g){
+      return g.checked ? g.nick + '✓' : g.nick;
+    }).join('、')));
+    if(checkedCount){ names.appendChild(el('span','shift-people-sub','　已到岗 ' + checkedCount + ' 人')); }
+    card.appendChild(names);
+  }else{
+    card.appendChild(el('div','shift-people','还没有人报名，来当第一个'));
+  }
+  if(sh.note){ card.appendChild(el('p','shift-note','备注：' + sh.note)); }
+
+  var acts = el('div','shift-actions');
+  var canSign = !sh.closed && !shiftPast(sh) && !sh.settled;
+
+  if(canSign || mine){
+    var b = el('button','btn btn-sm ' + (mine ? 'btn-ghost' : 'btn-primary'), mine ? '取消报名' : '我要值班');
+    b.type = 'button';
+    if(!mine && (shiftFull(sh) || !canSign)){ b.disabled = true; }
+    b.addEventListener('click', function(){ toggleShiftGo(sh); });
+    acts.appendChild(b);
+  }
+
+  if(leaderAllowed()){
+    var check = el('button','btn btn-sm btn-ghost','点名');
+    check.type = 'button';
+    check.addEventListener('click', function(){ openCheck(sh); });
+    acts.appendChild(check);
+
+    if(checkedCount && !sh.settled){
+      var settle = el('button','btn btn-sm btn-ghost','结算时长');
+      settle.type = 'button';
+      settle.addEventListener('click', function(){ openSettle(sh); });
+      acts.appendChild(settle);
+    }
+
+    var edit = el('button','link-btn','编辑');
+    edit.type = 'button';
+    edit.setAttribute('data-guard','1');
+    edit.addEventListener('click', function(){ editShift(sh.id); });
+    acts.appendChild(edit);
+
+    var del = el('button','link-btn','删除');
+    del.type = 'button';
+    del.style.color = 'rgba(243,158,158,.78)';
+    del.addEventListener('click', function(){
+      confirmSheet('删除这一班？', sh.post + '　' + fmtDateCN(sh.date) + ' ' + sh.start + '–' + sh.end, '删除', function(){
+        shiftRemove(sh.id);
+        save();
+        renderShifts();
+        renderHome();
+        toast('这一班已删除');
+      });
+    });
+    acts.appendChild(del);
+  }
+  if(acts.childNodes.length){ card.appendChild(acts); }
+  return card;
+}
+
+function weekdayCN(dateStr){
+  if(!dateStr){ return ''; }
+  var d = new Date(dateStr + 'T00:00:00');
+  if(isNaN(d.getTime())){ return ''; }
+  return WEEK_CN[d.getDay()];
+}
+
+/* ---------- 导出 ---------- */
+function exportShiftsCSV(){
+  var rows = [['日期','星期','开始','结束','时长(小时)','岗位','地点','名额','已报名','报名名单','已到岗','结算状态','备注']];
+  shiftRows().forEach(function(sh){
+    var gos = shiftGos(sh.id);
+    var checked = gos.filter(function(g){ return g.checked; });
+    rows.push([
+      sh.date,
+      weekdayCN(sh.date),
+      sh.start,
+      sh.end,
+      fmtHours(shiftHoursOf(sh)),
+      sh.post,
+      sh.place,
+      sh.quota > 0 ? sh.quota : '不限',
+      gos.length,
+      gos.map(function(g){ return g.nick; }).join('、'),
+      checked.map(function(g){ return g.nick; }).join('、'),
+      sh.settled ? '已结算' : (shiftPast(sh) ? '未结算' : '进行中'),
+      sh.note
+    ]);
+  });
+  if(rows.length === 1){ rows.push(['还没有排班','','','','','','','','','','','','']); }
+  downloadCSV(stampName('值班表'), rows);
+}
+
+</script>
+  <script>
+/* ============================================================
  * main.js — init：启动入口，最后加载
  * 原文件行 3147-3300。拆分自单文件版本，逻辑未改动。
  * ============================================================ */
 /* SECTION: init */
 function renderAll(){
+  renderShifts();
   renderNotices();
   renderMembers();
   renderRecords();
@@ -3421,6 +4097,7 @@ function bindEvents(){
   });
 
   $('#meChip').addEventListener('click', function(){ openNickname(null); });
+  $('#newShiftBtn').addEventListener('click', function(){ editShift(null); });
   $('#newNoticeBtn').addEventListener('click', function(){ editNotice(null); });
   $('#newMemberBtn').addEventListener('click', function(){ editMember(null); });
   $('#newRecordBtn').addEventListener('click', function(){ editRecord(null); });
@@ -3433,6 +4110,15 @@ function bindEvents(){
     var chips = document.querySelectorAll('#noticeFilter .chip');
     for(var i = 0; i < chips.length; i++){ chips[i].classList.toggle('is-on', chips[i].dataset.filter === noticeFilter); }
     renderNotices();
+  });
+
+  $('#shiftFilter').addEventListener('click', function(e){
+    var b = e.target.closest('[data-filter]');
+    if(!b){ return; }
+    shiftFilter = b.dataset.filter;
+    var chips = document.querySelectorAll('#shiftFilter .chip');
+    for(var i = 0; i < chips.length; i++){ chips[i].classList.toggle('is-on', chips[i].dataset.filter === shiftFilter); }
+    renderShifts();
   });
 
   $('#memberSearch').addEventListener('input', function(e){
