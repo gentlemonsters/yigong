@@ -1,15 +1,24 @@
 {
   "name": "南开义工之家",
   "short_name": "义工之家",
-  "description": "天津市南开中学滨海生态城学校义工部：通知、成员、活动记录与讨论",
-  "start_url": "./index.html",
+  "description": "天津市南开中学滨海生态城学校义工部：工作通知、成员档案、活动记录与实名讨论。",
+  "lang": "zh-CN",
+  "id": "./",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "any",
+  "categories": ["education", "productivity"],
   "background_color": "#2B0626",
   "theme_color": "#2B0626",
-  "lang": "zh-CN",
   "icons": [
-    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "工作通知", "url": "./#/notice", "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }] },
+    { "name": "成员档案", "url": "./#/member", "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }] },
+    { "name": "活动记录", "url": "./#/record", "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }] }
   ]
 }
